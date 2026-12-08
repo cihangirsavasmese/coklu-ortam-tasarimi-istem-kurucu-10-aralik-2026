@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>İstem Kurucu</title>
+<meta name="description" content="Kendi dersiniz için yapay zekâ ile öğretim materyali istemi kurun: üç kutuyu doldurun, istemi kopyalayın.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--zemin:#F5F0E6;--kart:#FFFDF8;--murekkep:#1B1A1F;--soluk:#6E665B;--cizgi:#E3D9C8;--yz:#1F7A72;--yz-acik:#DCEDEA;--insan:#B3262E;--koyu:#1B1A1F}
+@media (prefers-color-scheme:dark){:root{--zemin:#16131A;--kart:#221E26;--murekkep:#F3EEE6;--soluk:#ABA295;--cizgi:#3A3440;--yz:#6FD1C3;--yz-acik:#1E3B38;--insan:#F08C84;--koyu:#0E0C11}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--zemin);color:var(--murekkep);font:17px/1.5 'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+.sar{max-width:760px;margin:0 auto;padding:24px max(18px,env(safe-area-inset-left)) 56px max(18px,env(safe-area-inset-right))}
+.ust{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--soluk);margin:8px 0 6px}
+h1{font-size:clamp(32px,7vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+.giris{color:var(--soluk);margin:0 0 22px;max-width:60ch}
+.kart{background:var(--kart);border-radius:18px;box-shadow:0 0 0 1px var(--cizgi);padding:20px}
+.alan{margin-bottom:22px}
+.alan:last-child{margin-bottom:0}
+label,.etiket{display:block;font-weight:700;margin-bottom:8px}
+.no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--yz);color:var(--kart);font-size:15px;margin-right:8px;vertical-align:1px}
+input[type=text],select,textarea{width:100%;font:inherit;color:inherit;background:var(--zemin);border:1.5px solid var(--cizgi);border-radius:12px;padding:12px 14px}
+input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var(--yz);box-shadow:0 0 0 3px var(--yz-acik)}
+.ipucu{font-size:14px;color:var(--soluk);margin-top:6px}
+.cipler{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cip{font:inherit;font-size:14px;font-weight:600;border:0;border-radius:999px;padding:8px 14px;background:var(--yz-acik);color:var(--yz);cursor:pointer}
+.tur{display:grid;gap:10px}
+.tur label{display:flex;gap:12px;align-items:flex-start;font-weight:500;background:var(--zemin);border:1.5px solid var(--cizgi);border-radius:12px;padding:12px 14px;cursor:pointer;margin:0}
+.tur input{margin-top:4px;accent-color:var(--yz);width:18px;height:18px;flex:none}
+.tur b{display:block}
+.tur span{font-size:14px;color:var(--soluk)}
+.tur label:has(input:checked){border-color:var(--yz);box-shadow:0 0 0 3px var(--yz-acik)}
+.cikti{margin-top:22px}
+.cikti h2{font-size:20px;margin:0 0 10px}
+textarea{min-height:240px;font-size:14px;line-height:1.5;resize:vertical;background:var(--koyu);color:#F5F0E6;border-color:var(--koyu)}
+.dugmeler{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.dugme{font:inherit;font-weight:700;border:0;border-radius:12px;padding:14px 20px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.ana{background:var(--yz);color:#fff;flex:1 1 220px;justify-content:center;font-size:18px}
+.ikinci{background:var(--kart);color:var(--murekkep);box-shadow:inset 0 0 0 1.5px var(--cizgi)}
+.durum{font-size:14px;color:var(--yz);font-weight:700;min-height:20px;margin-top:8px}
+.eksik{color:var(--insan)}
+.sonra{margin-top:26px}
+.sonra h2{font-size:20px;margin:0 0 12px}
+.adim{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--cizgi)}
+.adim:first-of-type{border-top:0;padding-top:0}
+.adim .n{font-weight:800;font-size:22px;color:var(--insan)}
+.adim.yz .n{color:var(--yz)}
+.adim p{margin:0}
+.adim small{display:block;color:var(--soluk);font-size:14px}
+.not{font-size:14px;color:var(--soluk);margin-top:22px}
+</style>
+</head>
+<body>
+<main class="sar">
+  <p class="ust">Üretken Yapay Zekâ ve Çoklu Ortam · Uygulama</p>
+  <h1>İstem Kurucu</h1>
+  <p class="giris">Üç kutuyu doldurun; sayfa sizin için iyi bir istem yazsın. İstemi kopyalayıp kullandığınız yapay zekâ aracına (Claude, ChatGPT, Gemini…) yapıştırın.</p>
+
+  <div class="kart">
+    <div class="alan">
+      <label for="konu"><span class="no">1</span>Konu: Hangi süreci anlatacaksınız?</label>
+      <input type="text" id="konu" placeholder="Örnek: Kalp kanı nasıl pompalar" autocomplete="off">
+      <div class="cipler" aria-label="Hazır örnekler">
+        <button class="cip" type="button">Kalp kanı nasıl pompalar</button>
+        <button class="cip" type="button">Fotosentez</button>
+        <button class="cip" type="button">Su döngüsü</button>
+        <button class="cip" type="button">Seçimde oylar nasıl sayılır</button>
+        <button class="cip" type="button">Bir e-posta nasıl gider</button>
+      </div>
+    </div>
+    <div class="alan">
+      <label for="kim"><span class="no">2</span>Öğrenenler: Kimler kullanacak?</label>
+      <select id="kim">
+        <option>İlkokul 1-2. sınıf öğrencileri, konuyu ilk kez görüyorlar</option>
+        <option>İlkokul 3-4. sınıf öğrencileri, konuyu ilk kez görüyorlar</option>
+        <option selected>Ortaokul 5-6. sınıf öğrencileri, konuyu ilk kez görüyorlar</option>
+        <option>Ortaokul 7-8. sınıf öğrencileri, temel bilgileri var</option>
+        <option>Lise öğrencileri, temel bilgileri var</option>
+        <option>Yetişkin öğrenenler, konuyu bilmiyorlar</option>
+      </select>
+    </div>
+    <div class="alan">
+      <label for="hedef"><span class="no">3</span>Hedef: Öğrenci sonunda neyi açıklayabilmeli?</label>
+      <input type="text" id="hedef" placeholder="Örnek: Kanın kalpte izlediği yolu sırasıyla anlatabilsin" autocomplete="off">
+      <p class="ipucu">Tek cümle yeterli. Boş bırakırsanız yapay zekâ önerir.</p>
+    </div>
+    <div class="alan">
+      <span class="etiket">Ne üretelim?</span>
+      <div class="tur" role="radiogroup">
+        <label><input type="radio" name="tur" value="sim" checked><div><b>Etkileşimli simülasyon</b><span>Parçalarına tıklanan, adım adım izlenen bir sayfa. Claude'da en iyi sonucu verir.</span></div></label>
+        <label><input type="radio" name="tur" value="gorsel"><div><b>Tek bir öğretici görsel</b><span>Süreci gösteren sade bir şema. Görsel üreten her araçta çalışır.</span></div></label>
+      </div>
+    </div>
+  </div>
+
+  <section class="cikti">
+    <h2>İsteminiz</h2>
+    <textarea id="istem" readonly aria-label="Oluşan istem"></textarea>
+    <div class="dugmeler">
+      <button class="dugme ana" id="kopyala" type="button">İstemi kopyala</button>
+      <a class="dugme ikinci" id="claude" href="#" target="_blank" rel="noopener">Claude'da aç</a>
+      <a class="dugme ikinci" id="chatgpt" href="#" target="_blank" rel="noopener">ChatGPT'de aç</a>
+    </div>
+    <p class="durum" id="durum" aria-live="polite"></p>
+  </section>
+
+  <section class="sonra kart">
+    <h2>Üretince bitmiyor</h2>
+    <div class="adim yz"><span class="n">4</span><p><b>Kontrol edin.</b><small>Konuyu bilen sizsiniz: her parçanın adını, yerini, adımların sırasını ders kitabıyla karşılaştırın.</small></p></div>
+    <div class="adim"><span class="n">5</span><p><b>Düzenleyin.</b><small>Beğenmediğiniz yeri aynı sohbette söyleyin: "3. adımı sadeleştir", "etiketleri büyüt".</small></p></div>
+    <div class="adim"><span class="n">6</span><p><b>Beyan edin.</b><small>Materyalin altına hangi aracı, ne zaman kullandığınızı ve neyi kontrol ettiğinizi yazın.</small></p></div>
+  </section>
+
+  <p class="not">İsteme öğrenci adı, fotoğrafı ya da notu gibi kişisel bilgi yazmayın. · Bu sayfa hiçbir bilgiyi kaydetmez ya da göndermez; yazdıklarınız yalnızca sizin telefonunuzda kalır. · Hazırlayan: Cihangir Savaş Meşe, Gazi Üniversitesi, Çoklu Ortam Tasarımı, Aralık 2026.</p>
+</main>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+var konu=$('konu'),kim=$('kim'),hedef=$('hedef'),istem=$('istem'),durum=$('durum');
+function tur(){var r=document.querySelector('input[name=tur]:checked');return r?r.value:'sim';}
+function sim(k,o,h){return [
+'Senden bir öğretim materyali istiyorum: bir şeyin nasıl çalıştığını gösteren, tarayıcıda açılan etkileşimli bir simülasyon.',
+'',
+'BİLGİLERİM',
+'Konu: '+k,
+'Öğrenenler: '+o,
+'Öğrenme hedefi: '+h,
+'Dil: Türkçe',
+'',
+'NE İSTİYORUM',
+'1. Ortada konunun sade bir kesit çizimi olsun; parçalar ayrı ayrı görünsün. Çizimi kendin SVG olarak çiz, hazır görsel kullanma.',
+'2. Her parçaya tıklanabilsin. Tıklanan parçanın adı ve ne işe yaradığı, en çok iki kısa cümleyle yandaki kutuda yazsın.',
+'3. Süreç 5 ile 8 adıma bölünsün. "Başlat" düğmesi adımları sırayla oynatsın; "İleri", "Geri" ve "Sıfırla" düğmeleriyle öğrenen kendi hızında ilerleyebilsin.',
+'4. Her adımda o an çalışan parçalar renkle vurgulansın ve hareket eden şey çizimde gerçekten hareket etsin.',
+'5. Her adımın bir başlığı ve en çok iki cümlelik açıklaması olsun. Kaçıncı adımda olunduğu görünsün.',
+'',
+'ÖĞRENMEYİ KOLAYLAŞTIRAN KURALLAR',
+'- Süs, desenli arka plan ya da konu dışı figür ekleme; ekrandaki her şey konuyu anlatmaya yarasın.',
+'- O an önemli olan parçayı tek bir renkle vurgula; aynı renk hep aynı anlamı taşısın.',
+'- Etiketleri anlattıkları parçanın hemen yanına yaz.',
+'- Süreci adımlara böl; her adımda tek bir şey olsun. Ekranda aynı anda az yazı olsun.',
+'- Öğrenenlerin düzeyine uygun, gündelik ve konuşur gibi bir dil kullan. Teknik terim gerekiyorsa yanında sade açıklaması olsun.',
+'',
+'DOĞRULUK KURALLARI',
+'- Yalnızca emin olduğun bilgileri kullan. Emin olmadığın bir ayrıntıyı uydurma; onu çizime koyma ve sonunda bana söyle.',
+'- Simülasyonun altına "Bu simülasyon öğretim amaçlı sadeleştirilmiştir" notunu ve neyin sadeleştirildiğini bir cümleyle yaz.',
+'',
+'TEKNİK KURALLAR',
+'- Tek HTML dosyası; internet olmadan çalışsın. Bilgisayarda ve telefonda düzgün görünsün. Türkçe harfler doğru görünsün.',
+'',
+'BİTİRİNCE',
+'- Benim kontrol etmem gereken bilgileri kısa bir listeyle yaz.',
+'- Bu materyalle derste sorulabilecek üç soru öner.'
+].join('\n');}
+function gorsel(k,o,h){return [
+'Öğretim için tek bir görsel istiyorum.',
+'',
+'Konu: '+k+'. Süreci adım adım gösteren sade bir şema.',
+'Öğrenenler: '+o+'.',
+'Hedef: '+h+'.',
+'Stil: düz renkli, sade çizim; arka plan beyaz.',
+'Kompozisyon: adımlar soldan sağa ya da yukarıdan aşağıya sırayla görünsün; her adımda tek bir şey olsun.',
+'Önemli parçayı tek bir renkle vurgula. Süs, desen ya da konu dışı figür ekleme.',
+'En-boy oranı: 16:9.',
+'Görselin üstüne yazı yazma; etiketleri ben ekleyeceğim.',
+'Bilimsel olarak doğru ol; emin olmadığın bir parçayı çizme.'
+].join('\n');}
+function kur(){
+  var k=konu.value.trim(),h=hedef.value.trim(),o=kim.value;
+  var kk=k||'[konuyu yazın]',hh=h||'Öğrenenin sonunda neyi açıklayabileceğini sen öner';
+  istem.value=(tur()==='sim'?sim:gorsel)(kk,o,hh);
+  var q=encodeURIComponent(istem.value);
+  $('claude').href='https://claude.ai/new?q='+q;
+  $('chatgpt').href='https://chatgpt.com/?q='+q;
+  durum.textContent=k?'':'Önce konuyu yazın ya da bir örneğe dokunun.';
+  durum.className='durum'+(k?'':' eksik');
+}
+[konu,hedef].forEach(function(e){e.addEventListener('input',kur);});
+kim.addEventListener('change',kur);
+[].forEach.call(document.querySelectorAll('input[name=tur]'),function(r){r.addEventListener('change',kur);});
+[].forEach.call(document.querySelectorAll('.cip'),function(b){b.addEventListener('click',function(){konu.value=b.textContent;kur();konu.focus();});});
+$('kopyala').addEventListener('click',function(){
+  if(!konu.value.trim()){durum.textContent='Önce konuyu yazın ya da bir örneğe dokunun.';durum.className='durum eksik';konu.focus();return;}
+  var ok=function(){durum.textContent='Kopyalandı. Şimdi yapay zekâ aracınıza yapıştırın.';durum.className='durum';};
+  var yedek=function(){istem.removeAttribute('readonly');istem.focus();istem.select();try{document.execCommand('copy');ok();}catch(e){durum.textContent='Metni seçtim; uzun basıp "Kopyala"ya dokunun.';}istem.setAttribute('readonly','');};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(istem.value).then(ok,yedek);}else{yedek();}
+});
+kur();
+})();
+</script>
+</body>
+</html>
